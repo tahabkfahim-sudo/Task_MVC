@@ -1,0 +1,93 @@
+:root {
+    --primary: #1f6feb;
+    --primary-dark: #1554b8;
+    --navy: #0b2545;
+}
+
+html, body { height: 100%; }
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(rgba(11, 37, 69, .55), rgba(31, 111, 235, .35)),
+                url('../images/cover1.jpg') center / cover no-repeat fixed;
+}
+
+.btn-primary { background-color: var(--primary); border-color: var(--primary); }
+.btn-primary:hover, .btn-primary:focus { background-color: var(--primary-dark); border-color: var(--primary-dark); }
+
+/* ===== Navbar ===== */
+.app-navbar {
+    background: rgba(11, 37, 69, .75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, .15);
+}
+.app-navbar .navbar-brand { font-weight: 600; font-size: 1.3rem; }
+.app-navbar .nav-link { color: rgba(255, 255, 255, .85); font-weight: 500; border-radius: 8px; padding: .45rem .9rem !important; }
+.app-navbar .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+.brand-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--primary); color: #fff;
+}
+
+.app-main { flex: 1; padding-top: 72px; }
+
+/* ===== Home / Hero ===== */
+.hero { min-height: calc(100vh - 72px - 56px); display: flex; align-items: center; padding: 3rem 0; }
+.hero-badge {
+    display: inline-block; padding: .4rem 1rem; border-radius: 50px;
+    background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .3);
+    font-size: .9rem; margin-bottom: 1.25rem;
+}
+.hero-title { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; text-shadow: 0 4px 20px rgba(0, 0, 0, .35); }
+.hero-subtitle { font-size: 1.2rem; opacity: .9; }
+.hero-btn { min-width: 230px; padding: .85rem 1.5rem; border-radius: 12px; font-weight: 600; }
+.feature {
+    background: rgba(255, 255, 255, .15); border: 1px solid rgba(255, 255, 255, .25);
+    backdrop-filter: blur(6px); border-radius: 14px; padding: 1rem;
+    display: flex; flex-direction: column; align-items: center; gap: .4rem; font-weight: 500;
+}
+.feature i { font-size: 1.6rem; }
+
+/* ===== Glass cards ===== */
+.page-container { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.glass-card {
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(11, 37, 69, .25);
+}
+.page-title { font-weight: 800; color: var(--navy); }
+
+/* ===== Doctors ===== */
+.doctor-card {
+    border: none; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 6px 20px rgba(11, 37, 69, .08);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.doctor-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(11, 37, 69, .18); }
+.doctor-img-wrap { height: 250px; overflow: hidden; }
+.doctor-img-wrap img { height: 100%; width: 100%; object-fit: cover; object-position: top; transition: transform .3s ease; }
+.doctor-card:hover .doctor-img-wrap img { transform: scale(1.05); }
+.doctor-card .card-title { font-weight: 700; color: var(--navy); }
+.spec-badge { background: #e7f0ff; color: var(--primary); font-weight: 600; padding: .45em .8em; border-radius: 50px; }
+
+.pagination .page-link { border-radius: 8px; margin: 0 3px; }
+
+/* ===== Book Appointment ===== */
+.doctor-header { border-bottom: 1px solid #eef1f5; padding-bottom: 1.25rem; }
+.doctor-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #e7f0ff; }
+.form-control, .form-select, .input-group-text { border-radius: 10px; }
+.form-control:focus, .form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 .2rem rgba(31, 111, 235, .2); }
+
+/* ===== Appointments table ===== */
+.app-table thead th { background: var(--navy); color: #fff; font-weight: 600; border: none; }
+.app-table thead th:first-child { border-top-left-radius: 10px; }
+.app-table thead th:last-child { border-top-right-radius: 10px; }
+
+/* ===== Footer ===== */
+.app-footer { color: rgba(255, 255, 255, .85); padding: 1rem 0; background: rgba(11, 37, 69, .6); font-size: .9rem; }

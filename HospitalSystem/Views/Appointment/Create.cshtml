@@ -1,0 +1,89 @@
+@model BookAppointmentVM
+@{
+    ViewData["Title"] = "Book Appointment";
+    var slots = Model.TimeSlots.Select(t => new
+    {
+        Value = t.ToString(),                                  // "09:30:00"
+        Text = DateTime.Today.Add(t).ToString("h:mm tt")       // "9:30 AM"
+    });
+}
+
+<div class="container page-container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="glass-card p-4 p-md-5">
+                <div class="d-flex align-items-center gap-3 mb-4 doctor-header">
+                    <img src="~/images/@Model.DoctorImg" alt="@Model.DoctorName" class="doctor-avatar" />
+                    <div>
+                        <p class="text-muted mb-0 small">Make Appointment with</p>
+                        <h3 class="mb-1">@Model.DoctorName</h3>
+                        <span class="badge spec-badge">@Model.Specialization</span>
+                    </div>
+                </div>
+
+                <form asp-action="Create" method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    <input type="hidden" asp-for="DoctorId" />
+
+                    <div class="mb-3">
+                        <label asp-for="PatientName" class="form-label"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input asp-for="PatientName" class="form-control" placeholder="Enter patient name" />
+                        </div>
+                        <span asp-validation-for="PatientName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="AppointmentDate" class="form-label"></label>
+                            <input asp-for="AppointmentDate" class="form-control" id="AppointmentDate"
+                                   min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            <div class="form-text">Available days: Sunday → Thursday</div>
+                            <span asp-validation-for="AppointmentDate" class="text-danger small"></span>
+                            <span id="dayError" class="text-danger small d-none">Friday and Saturday are not available.</span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="AppointmentTime" class="form-label"></label>
+                            <select asp-for="AppointmentTime" class="form-select"
+                                    asp-items="@(new SelectList(slots, "Value", "Text"))">
+                                <option value="">-- Choose time --</option>
+                            </select>
+                            <div class="form-text">Every 30 minutes, 9:00 AM → 4:30 PM</div>
+                            <span asp-validation-for="AppointmentTime" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <a asp-controller="Doctor" asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Back
+                        </a>
+                        <button type="submit" class="btn btn-success flex-grow-1" id="saveBtn">
+                            <i class="bi bi-check2-circle me-1"></i>Save Appointment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        // Client-side check: block Friday (5) and Saturday (6)
+        const dateInput = document.getElementById('AppointmentDate');
+        const dayError = document.getElementById('dayError');
+        const saveBtn = document.getElementById('saveBtn');
+
+        function checkDay() {
+            if (!dateInput.value) { dayError.classList.add('d-none'); saveBtn.disabled = false; return; }
+            const day = new Date(dateInput.value + 'T00:00:00').getDay();
+            const blocked = day === 5 || day === 6;
+            dayError.classList.toggle('d-none', !blocked);
+            saveBtn.disabled = blocked;
+        }
+        dateInput.addEventListener('change', checkDay);
+        checkDay();
+    </script>
+}
